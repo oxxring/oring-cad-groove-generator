@@ -17,7 +17,8 @@
   .card { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px; padding: 18px; }
   .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: #0F172A; }
   label { display: block; font-size: 0.82rem; font-weight: 700; color: #334155; margin: 10px 0 4px; }
-  input, select { width: 100%; padding: 9px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.94rem; min-height: 44px; background: #FFFFFF; }
+  input, select { width: 100%; padding: 9px 10px; border: 1px solid #CBD5E1; border-radius: 8px; font-size: 0.9rem; min-height: 44px; background: #FFFFFF; color: #0F172A; }
+  select { padding-right: 28px; }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 8px; border: none; font-weight: 800; font-size: 0.94rem; cursor: pointer; text-decoration: none; margin-top: 12px; }
   .btn-primary { background: #0D9488; color: #FFFFFF; }
@@ -59,17 +60,17 @@
         <div>
           <label for="svcIn">Gland Service</label>
           <select id="svcIn">
-            <option value="static_radial">Static Radial (~20% squeeze)</option>
-            <option value="dynamic_radial">Dynamic Radial (~14% squeeze)</option>
-            <option value="axial_face">Axial Face (~24% squeeze)</option>
+            <option value="static_radial">Static Radial (20%)</option>
+            <option value="dynamic_radial">Dynamic Radial (14%)</option>
+            <option value="axial_face">Axial Face (24%)</option>
           </select>
         </div>
         <div>
           <label for="buIn">PTFE Backup Rings</label>
           <select id="buIn">
             <option value="0">0 (Standard)</option>
-            <option value="1">1 (High-P Unidirectional)</option>
-            <option value="2">2 (High-P Bidirectional)</option>
+            <option value="1">1 (Unidirectional)</option>
+            <option value="2">2 (Bidirectional)</option>
           </select>
         </div>
       </div>
@@ -77,11 +78,11 @@
         <div>
           <label for="polyIn">Elastomer Family</label>
           <select id="polyIn">
-            <option value="FKM">FKM (α=1.8e-4 /K)</option>
-            <option value="NBR">NBR (α=1.1e-4 /K)</option>
-            <option value="EPDM">EPDM (α=1.6e-4 /K)</option>
-            <option value="VMQ">VMQ (α=2.5e-4 /K)</option>
-            <option value="FFKM">FFKM (α=2.4e-4 /K)</option>
+            <option value="FKM">FKM (1.8e-4/K)</option>
+            <option value="NBR">NBR (1.1e-4/K)</option>
+            <option value="EPDM">EPDM (1.6e-4/K)</option>
+            <option value="VMQ">VMQ (2.5e-4/K)</option>
+            <option value="FFKM">FFKM (2.4e-4/K)</option>
           </select>
         </div>
         <div><label for="dtIn">Temp Rise ΔT (K)</label><input id="dtIn" type="number" step="5" value="100" /></div>

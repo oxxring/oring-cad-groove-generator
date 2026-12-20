@@ -1,5 +1,7 @@
 # O-Ring Parametric Groove & AutoCAD `.DXF` / `.STEP` CAD Generator
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460954.svg)](https://doi.org/10.5281/zenodo.25460954)
+
 **Free, zero-dependency, MIT-licensed engineering toolkit** that turns any of the **394 SAE AS568D** dash sizes or custom **ISO 3601** metric O-rings into a **1:1 AutoCAD R12 `.DXF` groove cross-section**, a **FreeCAD parametric 3D solid macro**, and a **coupled thermal-expansion + swell groove-lock check**.
 
 ## Three Ways to Use It (Zero Paid CAD License Needed)
