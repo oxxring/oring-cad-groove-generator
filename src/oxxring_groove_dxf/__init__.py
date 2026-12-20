@@ -1,5 +1,5 @@
 """OXXRING Parametric O-Ring & Hydraulic Gland AutoCAD .DXF Generator (MIT License)."""
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 from .generator import (
     ALPHA_K,

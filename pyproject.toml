@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "oxxring-groove-dxf"
-version = "1.0.0"
+version = "1.1.0"
 description = "Zero-dependency SAE AS568D (394 sizes) & ISO 3601 O-ring hydraulic gland calculator and 1:1 AutoCAD R12 .DXF cross-section generator with 0/1/2 PTFE backup rings and coupled thermal+swell fill checks."
 readme = "README.md"
 license = "MIT"
