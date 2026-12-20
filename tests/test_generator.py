@@ -33,6 +33,29 @@ class TestORingCadGenerator(unittest.TestCase):
         self.assertIn("BACKUP_RING", dxf)
         self.assertTrue(dxf.strip().endswith("EOF"))
 
+    def test_single_backup_dxf_oring_centered_no_overlap(self):
+        spec = gen.recommend_gland(24.99, 3.53, backup_rings=1)
+        dxf = gen.generate_gland_dxf(spec)
+        lines = dxf.splitlines()
+        bu_left = spec["gland"]["groove_width_G_mm"] / 2.0 - spec["gland"]["backup_ring_thickness_mm"]
+        # Extract ARC centers & radii on ORING layer and confirm rightmost point stays strictly left of backup ring
+        max_oring_x = -1e9
+        for i, tok in enumerate(lines):
+            if tok == "ARC" and i + 2 < len(lines) and lines[i + 2] == "ORING":
+                # find group codes 10 (cx) and 40 (r)
+                cx = r = None
+                for j in range(i + 3, min(i + 20, len(lines) - 1), 2):
+                    if lines[j] == "0":
+                        break
+                    if lines[j] == "10":
+                        cx = float(lines[j + 1])
+                    elif lines[j] == "40":
+                        r = float(lines[j + 1])
+                self.assertIsNotNone(cx)
+                self.assertIsNotNone(r)
+                max_oring_x = max(max_oring_x, cx + r)
+        self.assertLess(max_oring_x, bu_left, f"O-ring ({max_oring_x}) overlapped backup ring ({bu_left})")
+
 
 if __name__ == "__main__":
     unittest.main()

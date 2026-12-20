@@ -20,10 +20,10 @@ from typing import Any
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-# Linear thermal expansion coefficients (1/K) — conservative engineering screening values
+# Linear thermal expansion coefficients (1/K) — conservative engineering screening values (aligned with SAE/Parker ORD 5700)
 ALPHA_K = {
-    "NBR": 1.1e-4,
-    "HNBR": 1.1e-4,
+    "NBR": 1.12e-4,
+    "HNBR": 1.15e-4,
     "EPDM": 1.6e-4,
     "FKM": 1.8e-4,
     "VMQ": 2.5e-4,
@@ -73,8 +73,9 @@ def recommend_gland(
     cs_eff = cs_mm / math.sqrt(1.0 + stretch_frac)
     actual_squeeze_pct = (cs_eff - h_mm) / cs_eff * 100.0
 
-    # Cross-section area & coupled multiplicative thermal + swell fill (within elastomer space excluding backup rings)
-    area_ring = math.pi * (cs_mm / 2.0) ** 2
+    # Stretched cross-section area (volume-conserving A_str = A_nom / (1 + eps)) & coupled multiplicative thermal + swell fill
+    area_ring_nom = math.pi * (cs_mm / 2.0) ** 2
+    area_ring = area_ring_nom / (1.0 + stretch_frac)
     eff_g_elastomer = g_mm - backup_rings * bu_t
     area_groove = h_mm * eff_g_elastomer - (4.0 - math.pi) * (r1_mm ** 2)
     f0_pct = (area_ring / area_groove) * 100.0
@@ -177,18 +178,19 @@ def generate_gland_dxf(spec: dict[str, Any]) -> str:
     # Axis centerline
     add_line("CENTERLINE", -half_g - land, 0.0, half_g + land, 0.0)
 
-    # Compressed stadium O-ring profile centered in groove
+    # Compressed stadium O-ring profile centered inside the available elastomer pocket (avoids overlap with 1 backup ring)
+    bu_n = spec["inputs"]["backup_rings"]
+    bu_t = g["backup_ring_thickness_mm"]
+    ring_cx = (-bu_t / 2.0) if (bu_n == 1 and bu_t > 0) else 0.0
     r_rad = H / 2.0
     cy = r_floor + r_rad
     flat_half = max(0.05, (w_ring - H) / 2.0)
-    add_line("ORING", -flat_half, r_floor, flat_half, r_floor)
-    add_line("ORING", -flat_half, r_bore, flat_half, r_bore)
-    add_arc("ORING", -flat_half, cy, r_rad, 90.0, 270.0)
-    add_arc("ORING", flat_half, cy, r_rad, 270.0, 90.0)
+    add_line("ORING", ring_cx - flat_half, r_floor, ring_cx + flat_half, r_floor)
+    add_line("ORING", ring_cx - flat_half, r_bore, ring_cx + flat_half, r_bore)
+    add_arc("ORING", ring_cx - flat_half, cy, r_rad, 90.0, 270.0)
+    add_arc("ORING", ring_cx + flat_half, cy, r_rad, 270.0, 90.0)
 
     # Optional PTFE backup ring rectangles
-    bu_n = spec["inputs"]["backup_rings"]
-    bu_t = g["backup_ring_thickness_mm"]
     if bu_n >= 1 and bu_t > 0:
         bx1, bx2 = half_g - bu_t, half_g
         add_line("BACKUP_RING", bx1, r_floor, bx2, r_floor)
