@@ -1,0 +1,38 @@
+{
+  "title": "OXXRING Parametric O-Ring & Hydraulic Gland DXF/STEP CAD Generator (CLI, FreeCAD Macro & Offline Web Tool)",
+  "description": "Free MIT-licensed zero-dependency Python 3 CLI, FreeCAD parametric macro, and offline interactive HTML/SVG/DXF generator covering all 394 SAE AS568D dash sizes and ISO 3601 metric O-rings with 0/1/2 PTFE backup-ring groove sizing, coupled multiplicative thermal+swell fill screening, and 1:1 AutoCAD R12 .DXF cross-section export.",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "OXXRING Technical Applications Team",
+      "affiliation": "Sichuangda Technology Limited (Hong Kong)"
+    }
+  ],
+  "keywords": [
+    "O-ring groove",
+    "DXF generator",
+    "FreeCAD macro",
+    "AS568",
+    "ISO 3601",
+    "CAD",
+    "mechanical engineering"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://oxxring.com/pages/o-ring-groove-design-calculator",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://oxxring.com/pages/size-guide",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/oxxring/as568-iso3601-oring-3d-cad-step-library",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

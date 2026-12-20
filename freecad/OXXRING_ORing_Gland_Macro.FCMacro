@@ -1,0 +1,43 @@
+# -*- coding: utf-8 -*-
+"""OXXRING Parametric O-Ring & Radial Piston Gland Macro for FreeCAD (0.21+ / 1.0) — MIT License.
+Reference & interactive calculator: https://oxxring.com/pages/o-ring-groove-design-calculator
+"""
+import FreeCAD as App
+import Part
+
+# --- Edit Parameters Below (Default: SAE AS568-214 Standard -2XX Safe Piston Gland) ---
+ORING_ID_MM = 24.99
+ORING_CS_MM = 3.53
+GROOVE_DEPTH_H_MM = 2.80
+GROOVE_WIDTH_G_MM = 4.80
+RADIAL_CLEARANCE_MM = 0.05
+PISTON_LENGTH_MM = 22.0
+CUTAWAY_ANGLE_DEG = 270.0  # Set 360.0 for full solid
+
+doc = App.ActiveDocument or App.newDocument("OXXRING_ORing_Gland")
+
+# 1. Nominal O-Ring Torus
+major_r = (ORING_ID_MM + ORING_CS_MM) / 2.0
+minor_r = ORING_CS_MM / 2.0
+oring_shape = Part.makeTorus(major_r, minor_r)
+oring_obj = doc.addObject("Part::Feature", "OXXRING_ORing")
+oring_obj.Shape = oring_shape
+
+# 2. Machined Piston Body with Radial Groove
+dg_mm = ORING_ID_MM * 1.02
+bore_id_mm = dg_mm + 2.0 * GROOVE_DEPTH_H_MM
+piston_od_mm = bore_id_mm - 2.0 * RADIAL_CLEARANCE_MM
+
+outer_cyl = Part.makeCylinder(piston_od_mm / 2.0, PISTON_LENGTH_MM, App.Vector(0, 0, -PISTON_LENGTH_MM / 2.0), App.Vector(0, 0, 1), CUTAWAY_ANGLE_DEG)
+groove_cut = Part.makeCylinder(piston_od_mm / 2.0 + 1.0, GROOVE_WIDTH_G_MM, App.Vector(0, 0, -GROOVE_WIDTH_G_MM / 2.0), App.Vector(0, 0, 1), 360.0)
+groove_core = Part.makeCylinder(dg_mm / 2.0, GROOVE_WIDTH_G_MM, App.Vector(0, 0, -GROOVE_WIDTH_G_MM / 2.0), App.Vector(0, 0, 1), CUTAWAY_ANGLE_DEG)
+piston_shape = outer_cyl.cut(groove_cut).fuse(groove_core)
+
+piston_obj = doc.addObject("Part::Feature", "OXXRING_Piston_Gland")
+piston_obj.Shape = piston_shape
+
+doc.recompute()
+if App.GuiUp:
+    import FreeCADGui as Gui
+    Gui.SendMsgToActiveView("ViewFit")
+print("OXXRING parametric O-ring + piston gland generated successfully.")

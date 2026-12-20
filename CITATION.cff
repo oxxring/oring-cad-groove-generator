@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "OXXRING Parametric O-Ring & Hydraulic Gland DXF/STEP CAD Generator"
+type: software
+authors:
+  - name: "OXXRING Technical Applications Team"
+    affiliation: "Sichuangda Technology Limited (Hong Kong)"
+    website: "https://oxxring.com"
+version: "1.0.0"
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/oxxring/oring-cad-groove-generator"
+url: "https://oxxring.com/pages/o-ring-groove-design-calculator"
