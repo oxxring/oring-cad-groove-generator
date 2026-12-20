@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oxxring-groove-dxf"
+version = "1.0.0"
+description = "Zero-dependency SAE AS568D (394 sizes) & ISO 3601 O-ring hydraulic gland calculator and 1:1 AutoCAD R12 .DXF cross-section generator with 0/1/2 PTFE backup rings and coupled thermal+swell fill checks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  {name = "OXXRING Technical Applications Team", email = "support@oxxring.com"}
+]
+keywords = ["o-ring", "as568", "iso-3601", "dxf", "cad", "hydraulic", "groove", "gland", "sealing", "mechanical-engineering"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Manufacturing",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://oxxring.com/pages/o-ring-groove-design-calculator"
+"Live Web App" = "https://oxxring.github.io/tools/groove-dxf/"
+Documentation = "https://oxxring.github.io/"
+Repository = "https://github.com/oxxring/oring-cad-groove-generator"
+"CERN Zenodo DOI" = "https://doi.org/10.5281/zenodo.25460954"
+"3D STEP CAD Library" = "https://github.com/oxxring/as568-iso3601-oring-3d-cad-step-library"
+
+[project.scripts]
+oxxring-groove-dxf = "oxxring_groove_dxf.generator:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+oxxring_groove_dxf = ["data/*.json"]
